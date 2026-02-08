@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold-600 hover:bg-gold-700 text-white font-medium py-2.5 px-5 rounded-lg
+           transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  .btn-secondary {
+    @apply bg-vault-200 hover:bg-vault-300 text-vault-800 font-medium py-2.5 px-5 rounded-lg
+           transition-all duration-200 active:scale-[0.98];
+  }
+
+  .btn-danger {
+    @apply bg-red-500 hover:bg-red-600 text-white font-medium py-2.5 px-5 rounded-lg
+           transition-all duration-200 active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-lg border border-vault-300 bg-white
+           focus:ring-2 focus:ring-gold-400 focus:border-gold-400 outline-none
+           transition-all duration-200 text-vault-900 placeholder:text-vault-400;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-vault-100 overflow-hidden
+           hover:shadow-md transition-shadow duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-gold {
+    @apply badge bg-gold-100 text-gold-800;
+  }
+
+  .badge-confirmed {
+    @apply badge bg-emerald-100 text-emerald-800;
+  }
+
+  .badge-estimated {
+    @apply badge bg-amber-100 text-amber-800;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-vault-100;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-vault-300 rounded-full hover:bg-vault-400;
+}
+
+/* Image upload zone */
+.upload-zone {
+  @apply border-2 border-dashed border-vault-300 rounded-xl p-6
+         flex flex-col items-center justify-center gap-2 cursor-pointer
+         hover:border-gold-400 hover:bg-gold-50/50 transition-all duration-200;
+}
+
+.upload-zone.active {
+  @apply border-gold-500 bg-gold-50;
+}
+
+/* Skeleton loading */
+.skeleton {
+  @apply animate-pulse bg-vault-200 rounded;
+}
